@@ -1,0 +1,29 @@
+Customer Churn Analysis - Insights Report
+=========================================
+
+1. EXECUTIVE SUMMARY
+--------------------
+Total Customers Analyzed: 5000
+Overall Churn Rate: 29.90%
+Average Tenure: 36.3 months
+Average Monthly Revenue per User: $28.54
+
+2. TOP CHURN DRIVERS
+--------------------
+Based on our predictive modeling and exploratory data analysis, the key factors driving churn are:
+- Contract Type: Customers on Month-to-month contracts churn at a significantly higher rate than those on 1-year or 2-year contracts.
+- Payment Behavior: The number of late payments is highly correlated with churn risk.
+- Support Experience: Customers who open multiple support tickets have a higher propensity to churn, indicating dissatisfaction.
+- Tenure: Early-stage customers (0-6 months) show higher churn risk, highlighting the need for better onboarding.
+
+3. BUSINESS RECOMMENDATIONS (Tailored for Subscription/Pay-as-you-go)
+---------------------------------------------------------------------
+- Incentivize Longer Contracts: Offer slight discounts or loyalty rewards to convert month-to-month customers to annual plans.
+- Proactive Intervention: Deploy the Random Forest model to flag high-risk customers based on late payments and support tickets, triggering proactive outreach from the retention team.
+- Onboarding Focus: Implement a structured 90-day onboarding program to increase engagement during the critical early tenure period.
+- Payment Flexibility: For segments with high late payments (especially those paying via Cash), promote automated digital payment methods (like Mobile Money or Bank Transfer) to reduce involuntary churn.
+
+4. NEXT STEPS
+-------------
+- Integrate the predictive model into the CRM system to score active customers daily.
+- A/B test targeted retention offers on the top 10% highest-risk segment.
