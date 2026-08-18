@@ -110,5 +110,3 @@ Or manually:
 streamlit run scripts/05_dashboard.py
 ```
 
-## Tableau Dashboard
-Check out the prepared data in `tableau_data/` and follow the [Tableau Guide](../TABLEAU_GUIDE.md) to build the interactive dashboard.
