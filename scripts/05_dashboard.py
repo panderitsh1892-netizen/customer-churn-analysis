@@ -57,11 +57,11 @@ if df is not None:
     col1, col2, col3, col4, col5 = st.columns(5)
     
     total_customers = len(filtered_df)
-    churned_customers = len(filtered_df[filtered_df['churn_status'] == 1])
+    churned_customers = len(filtered_df[filtered_df['churned'] == 1])
     churn_rate = (churned_customers / total_customers * 100) if total_customers > 0 else 0
     avg_tenure = filtered_df['tenure_months'].mean() if total_customers > 0 else 0
     avg_charges = filtered_df['monthly_charges'].mean() if total_customers > 0 else 0
-    revenue_at_risk = filtered_df[filtered_df['churn_status'] == 1]['monthly_charges'].sum()
+    revenue_at_risk = filtered_df[filtered_df['churned'] == 1]['monthly_charges'].sum()
     
     with col1:
         st.metric("Total Customers", f"{total_customers:,}")
@@ -82,7 +82,7 @@ if df is not None:
     
     with col_a:
         # Donut chart
-        churn_counts = filtered_df['churn_status'].map({0: 'Retained', 1: 'Churned'}).value_counts().reset_index()
+        churn_counts = filtered_df['churned'].map({0: 'Retained', 1: 'Churned'}).value_counts().reset_index()
         churn_counts.columns = ['Status', 'Count']
         fig_donut = px.pie(churn_counts, values='Count', names='Status', hole=0.4, title='Churn vs Retained', 
                            color='Status', color_discrete_map={'Retained':'#2ca02c', 'Churned':'#d62728'})
@@ -92,10 +92,10 @@ if df is not None:
         # Churn rate by tenure buckets
         if total_customers > 0:
             filtered_df['tenure_bucket'] = pd.cut(filtered_df['tenure_months'], bins=[0, 12, 24, 36, 48, 60, 100], labels=['0-1Y', '1-2Y', '2-3Y', '3-4Y', '4-5Y', '5Y+'])
-            tenure_churn = filtered_df.groupby('tenure_bucket', observed=False)['churn_status'].mean().reset_index()
-            tenure_churn['churn_status'] = tenure_churn['churn_status'] * 100
-            fig_tenure = px.line(tenure_churn, x='tenure_bucket', y='churn_status', markers=True, title='Churn Rate by Tenure Bucket (%)')
-            fig_tenure.update_yaxes(range=[0, max(tenure_churn['churn_status'].max()*1.2, 10)])
+            tenure_churn = filtered_df.groupby('tenure_bucket', observed=False)['churned'].mean().reset_index()
+            tenure_churn['churned'] = tenure_churn['churned'] * 100
+            fig_tenure = px.line(tenure_churn, x='tenure_bucket', y='churned', markers=True, title='Churn Rate by Tenure Bucket (%)')
+            fig_tenure.update_yaxes(range=[0, max(tenure_churn['churned'].max()*1.2, 10)])
             st.plotly_chart(fig_tenure, use_container_width=True)
 
     st.divider()
@@ -105,9 +105,9 @@ if df is not None:
     col_c, col_d, col_e = st.columns(3)
     
     def plot_driver(col_name, title):
-        driver_churn = filtered_df.groupby(col_name)['churn_status'].mean().reset_index()
-        driver_churn['churn_status'] = driver_churn['churn_status'] * 100
-        fig = px.bar(driver_churn, x=col_name, y='churn_status', title=title, color='churn_status', color_continuous_scale='Reds')
+        driver_churn = filtered_df.groupby(col_name)['churned'].mean().reset_index()
+        driver_churn['churned'] = driver_churn['churned'] * 100
+        fig = px.bar(driver_churn, x=col_name, y='churned', title=title, color='churned', color_continuous_scale='Reds')
         fig.update_layout(coloraxis_showscale=False)
         return fig
 
@@ -123,7 +123,7 @@ if df is not None:
     # 4. Customer Risk Profiling
     st.header("Customer Risk Profiling")
     st.markdown("Scatter plot of Monthly Charges vs Tenure, colored by Churn Status. High-risk zone indicates newer customers with high charges.")
-    fig_scatter = px.scatter(filtered_df, x='tenure_months', y='monthly_charges', color=filtered_df['churn_status'].map({0: 'Retained', 1: 'Churned'}),
+    fig_scatter = px.scatter(filtered_df, x='tenure_months', y='monthly_charges', color=filtered_df['churned'].map({0: 'Retained', 1: 'Churned'}),
                              color_discrete_map={'Retained':'#1f77b4', 'Churned':'#d62728'}, opacity=0.6,
                              labels={'tenure_months': 'Tenure (Months)', 'monthly_charges': 'Monthly Charges ($)', 'color': 'Status'})
     
@@ -181,7 +181,7 @@ if df is not None:
     st.header("Customer Lookup")
     search_id = st.text_input("Search Customer ID (or leave blank to see all)", "")
     
-    display_cols = ['customer_id', 'tenure_months', 'monthly_charges', 'contract_type', 'churn_status']
+    display_cols = ['customer_id', 'tenure_months', 'monthly_charges', 'contract_type', 'churned']
     if 'risk_score' not in filtered_df.columns:
         # Simulate a risk score for display
         np.random.seed(42)

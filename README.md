@@ -3,7 +3,7 @@
 An end-to-end predictive analytics solution for customer retention in Pay-As-You-Go (PAYG) solar and subscription-based business models. Features exploratory SQL analytics, machine learning risk classification, financial impact modeling (MRR/CLV), and an interactive dashboard.
 
 ## Business Context
-In subscription and pay-as-you-go businesses (like Sun King), customer retention is critical for maintaining Monthly Recurring Revenue (MRR) and maximizing Customer Lifetime Value (CLV). Identifying at-risk customers before they churn allows the business to proactively intervene with targeted retention strategies, ultimately saving revenue.
+In subscription and pay-as-you-go businesses, customer retention is critical for maintaining Monthly Recurring Revenue (MRR) and maximizing Customer Lifetime Value (CLV). Identifying at-risk customers before they churn allows the business to proactively intervene with targeted retention strategies, ultimately saving revenue.
 
 ## Key Findings
 - **Contract Type is Critical:** Customers on Month-to-month contracts have a significantly higher churn rate compared to those on yearly contracts.
