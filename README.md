@@ -1,5 +1,7 @@
 # Customer Churn Prediction & Analysis
 
+[![Tableau Dashboard](https://img.shields.io/badge/Tableau-Interactive_Dashboard-E97627?style=for-the-badge&logo=tableau&logoColor=white)](https://public.tableau.com/views/customerchurndashboard_17870803773620/Dashboard1)
+
 An end-to-end predictive analytics solution for customer retention in Pay-As-You-Go (PAYG) solar and subscription-based business models. Features exploratory SQL analytics, machine learning risk classification, financial impact modeling (MRR/CLV), and an interactive dashboard.
 
 ## Business Context
