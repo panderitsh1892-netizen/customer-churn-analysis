@@ -86,7 +86,7 @@ if df is not None:
         churn_counts.columns = ['Status', 'Count']
         fig_donut = px.pie(churn_counts, values='Count', names='Status', hole=0.4, title='Churn vs Retained', 
                            color='Status', color_discrete_map={'Retained':'#2ca02c', 'Churned':'#d62728'})
-        st.plotly_chart(fig_donut, use_container_width=True)
+        st.plotly_chart(fig_donut, width='stretch')
         
     with col_b:
         # Churn rate by tenure buckets
@@ -96,7 +96,7 @@ if df is not None:
             tenure_churn['churned'] = tenure_churn['churned'] * 100
             fig_tenure = px.line(tenure_churn, x='tenure_bucket', y='churned', markers=True, title='Churn Rate by Tenure Bucket (%)')
             fig_tenure.update_yaxes(range=[0, max(tenure_churn['churned'].max()*1.2, 10)])
-            st.plotly_chart(fig_tenure, use_container_width=True)
+            st.plotly_chart(fig_tenure, width='stretch')
 
     st.divider()
 
@@ -112,11 +112,11 @@ if df is not None:
         return fig
 
     with col_c:
-        st.plotly_chart(plot_driver('contract_type', 'Churn by Contract'), use_container_width=True)
+        st.plotly_chart(plot_driver('contract_type', 'Churn by Contract'), width='stretch')
     with col_d:
-        st.plotly_chart(plot_driver('payment_method', 'Churn by Payment'), use_container_width=True)
+        st.plotly_chart(plot_driver('payment_method', 'Churn by Payment'), width='stretch')
     with col_e:
-        st.plotly_chart(plot_driver('product_tier', 'Churn by Product Tier'), use_container_width=True)
+        st.plotly_chart(plot_driver('product_tier', 'Churn by Product Tier'), width='stretch')
 
     st.divider()
 
@@ -130,7 +130,7 @@ if df is not None:
     # Highlight high-risk zone (e.g., tenure < 12, charges > 80)
     fig_scatter.add_shape(type="rect", x0=0, y0=80, x1=12, y1=filtered_df['monthly_charges'].max(),
                           fillcolor="red", opacity=0.1, line_width=0, layer="below")
-    st.plotly_chart(fig_scatter, use_container_width=True)
+    st.plotly_chart(fig_scatter, width='stretch')
 
     st.divider()
 
@@ -143,7 +143,7 @@ if df is not None:
     }
     df_imp = pd.DataFrame(importance_data).sort_values('Importance', ascending=True)
     fig_imp = px.bar(df_imp, x='Importance', y='Feature', orientation='h', title='Random Forest Feature Importance')
-    st.plotly_chart(fig_imp, use_container_width=True)
+    st.plotly_chart(fig_imp, width='stretch')
 
     st.divider()
 
@@ -164,7 +164,7 @@ if df is not None:
         x = ['Predicted Retained', 'Predicted Churned']
         y = ['Actual Retained', 'Actual Churned']
         fig_cm = px.imshow(z, text_auto=True, x=x, y=y, color_continuous_scale='Blues')
-        st.plotly_chart(fig_cm, use_container_width=True)
+        st.plotly_chart(fig_cm, width='stretch')
         
     with col_p3:
         st.subheader("ROC Curve")
@@ -173,7 +173,7 @@ if df is not None:
         tpr = fpr**0.4 # simulate curve
         fig_roc = px.line(x=fpr, y=tpr, labels={'x': 'False Positive Rate', 'y': 'True Positive Rate'})
         fig_roc.add_shape(type='line', line=dict(dash='dash'), x0=0, x1=1, y0=0, y1=1)
-        st.plotly_chart(fig_roc, use_container_width=True)
+        st.plotly_chart(fig_roc, width='stretch')
 
     st.divider()
 
